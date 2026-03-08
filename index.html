@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Homes Dogs Hotel</title>
+<style>
+/* ===== عام ===== */
+body{
+    font-family:Arial, sans-serif;
+    margin:0;
+    background:#f4f4f4;
+    transition:0.4s;
+}
+header{
+    background:#2e8b57;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+nav{
+    background:#333;
+    text-align:center;
+    padding:10px;
+}
+nav a{
+    color:white;
+    margin:10px;
+    text-decoration:none;
+    font-size:18px;
+}
+nav a:hover{
+    color:#4CAF50;
+}
+.hero{
+    background:url("https://images.unsplash.com/photo-1548199973-03cce0bbc87b") center/cover;
+    height:400px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+}
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    padding:40px 0;
+}
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    width:300px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+.card img{
+    width:100%;
+    border-radius:10px;
+    transition:0.4s;
+}
+.card img:hover{
+    transform:scale(1.1);
+}
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+.gallery img{
+    width:100%;
+    border-radius:10px;
+    transition:0.4s;
+}
+.gallery img:hover{
+    transform:scale(1.1);
+}
+form{
+    max-width:500px;
+    margin:auto;
+}
+input,textarea,select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    padding:10px;
+    margin:5px;
+    cursor:pointer;
+}
+footer{
+    background:#333;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* الوضع الليلي */
+.dark{
+    background:#121212;
+    color:white;
+}
+.dark .card{
+    background:#1e1e1e;
+}
+
+/* تكبير وتصغير النص */
+body.zoom-large{
+    font-size:1.2em;
+}
+body.zoom-small{
+    font-size:0.8em;
+}
+</style>
+
+<script>
+/* ===== الصور للمرافق ===== */
+const facilityImages = [
+  "https://images.unsplash.com/photo-1517849845537-4d257902454a", // صالة للحلاقة
+  "https://images.unsplash.com/photo-1543466835-00a7907e9de1",     // غرف
+  "https://images.unsplash.com/photo-1587300003388-59208cc962cb",  // التوصيل
+  "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2",  // مراعي خارجية
+  "https://images.unsplash.com/photo-1517423440428-a5a00ad493e8",  // خدمات بيطرية
+  "https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8",  // مراقبة الحيوانات
+  "https://images.unsplash.com/photo-1507149833265-60c372daea22",  // التمشية
+  "https://images.unsplash.com/photo-1576201836106-db1758fd1c97",  // عشب خاص
+  "https://images.unsplash.com/photo-1517423440428-a5a00ad493e8"   // حظيرة لعب داخلية → صورة كلب
+];
+
+/* ===== اللغات ===== */
+const translations = {
+ar:{
+"title":"Homes Dogs Hotel",
+"hero":"Homes Dogs Hotel",
+"nav":["الرئيسية","المرافق","الحزم","المعرض","الحجز","تواصل معنا"],
+"about_title":"عن الفندق",
+"about_text":"يقع الفندق في هونغ كونغ ويقدم خدمات إقامة فاخرة للكلاب مع مناطق لعب آمنة وخدمات عناية متكاملة.",
+"facilities_title":"المرافق المقدمة",
+"facilities":[
+    {"title":"صالة للحلاقة ومنتجع","desc":"خدمات الحلاقة والمنتجع لتوفير الراحة للكلاب."},
+    {"title":"غرف مزودة بتدفئة تبريد تحت الأرضية وتلفزيون","desc":"توفير غرف مريحة للكلاب مع تدفئة وتبريد وتلفزيون."},
+    {"title":"خدمة التوصيل من وإلى المكان","desc":"خدمة التوصيل للكلاب من وإلى الفندق."},
+    {"title":"مراعي خارجية آمنة","desc":"مساحات آمنة خارجية للكلاب للعب بحرية."},
+    {"title":"خدمات بيطرية متاحة على مدار 24 ساعة","desc":"خدمات بيطرية على مدار الساعة."},
+    {"title":"مراقبة الحيوانات الأليفة","desc":"مراقبة مستمرة لضمان سلامة الحيوانات الأليفة."},
+    {"title":"التمشية في الغابات","desc":"تمشية يومية في الغابات الطبيعية."},
+    {"title":"مساحة عشب خاصة","desc":"مساحة عشب خاصة للاسترخاء."},
+    {"title":"حظيرة لعب داخلية","desc":"منطقة لعب داخلية للكلاب."}
+],
+"packages_title":"الحزم المقدمة",
+"packages":[
+    {"title":"المميزة","features":["المشي أربعة مرات ممارسة أربعة انشطة يوميا","مساحة عشب خاصة","تحديثات صور اليومية","مكافات ( على النحو المتفق عليه مع صاحب الحيوان الأليف)"]},
+    {"title":"الكلاسيكية","features":["المشي ثلاثة مرات ممارسة ثلاثة أنشطة يوميا","حظيرة لعب داخلية","منطقة للاسترخاء","جلسة حلاقة وتنظيف"]},
+    {"title":"اليوم","features":["المشي مرتين يوميا","منطقة لعب خارجية","مسار الرشاقة","حفر حفرة في الرمل"]}
+],
+"gallery_title":"المعرض",
+"booking_title":"نموذج الحجز",
+"contact_title":"تواصل معنا",
+"contact_info":["الهاتف: +852 1234 5678","البريد الإلكتروني: info@homesdogshotel.com","الموقع: هونغ كونغ"]
+},
+en:{
+"title":"Homes Dogs Hotel",
+"hero":"Homes Dogs Hotel",
+"nav":["Home","Facilities","Packages","Gallery","Booking","Contact"],
+"about_title":"About Our Hotel",
+"about_text":"The hotel is located in Hong Kong and offers luxury dog boarding with safe play areas and full care services.",
+"facilities_title":"Facilities",
+"facilities":[
+    {"title":"Grooming & Spa","desc":"Professional grooming salon and relaxing spa services."},
+    {"title":"Comfort Rooms","desc":"Rooms with underfloor heating, cooling and TV."},
+    {"title":"Transport Service","desc":"Pick-up and drop-off service for pets."},
+    {"title":"Outdoor Fields","desc":"Large safe outdoor fields for dogs."},
+    {"title":"24/7 Veterinary Care","desc":"Veterinary services available all day."},
+    {"title":"Pet Monitoring","desc":"Continuous monitoring for pet safety."},
+    {"title":"Forest Walks","desc":"Daily walks in natural forest areas."},
+    {"title":"Private Grass Area","desc":"Private grassy spaces for relaxing."},
+    {"title":"Indoor Play Barn","desc":"Large indoor play area for dogs."}
+],
+"packages_title":"Packages",
+"packages":[
+    {"title":"Premium","features":["4 walks per day","Daily activities","Private grass area","Photo updates"]},
+    {"title":"Classic","features":["3 walks per day","Indoor play area","Relaxation area","Grooming session"]},
+    {"title":"Day Care","features":["2 walks per day","Outdoor play","Agility course","Sand play zone"]}
+],
+"gallery_title":"Gallery",
+"booking_title":"Booking Form",
+"contact_title":"Contact Us",
+"contact_info":["Phone: +852 1234 5678","Email: info@homesdogshotel.com","Location: Hong Kong"]
+}
+};
+
+/* ===== وظائف ===== */
+function darkMode(){document.body.classList.toggle("dark")}
+function zoomIn(){document.body.classList.add("zoom-large");document.body.classList.remove("zoom-small")}
+function zoomOut(){document.body.classList.add("zoom-small");document.body.classList.remove("zoom-large")}
+
+function setLang(lang){
+    const t = translations[lang];
+    document.getElementById("title").innerText=t.title;
+    document.getElementById("heroText").innerText=t.hero;
+
+    // شريط التنقل
+    document.querySelectorAll("nav a").forEach((a,i)=>{a.innerText=t.nav[i]});
+
+    // About
+    document.getElementById("aboutTitle").innerText=t.about_title;
+    document.getElementById("aboutText").innerText=t.about_text;
+
+    // المرافق
+    document.getElementById("facilitiesTitle").innerText=t.facilities_title;
+    const facDiv=document.getElementById("facilitiesCards");
+    facDiv.innerHTML="";
+    t.facilities.forEach((f,i)=>{
+        facDiv.innerHTML+=`<div class="card"><img src="${facilityImages[i]}"><h3>${f.title}</h3><p>${f.desc}</p></div>`;
+    });
+
+    // الحزم
+    document.getElementById("packagesTitle").innerText=t.packages_title;
+    const packDiv=document.getElementById("packagesCards");
+    packDiv.innerHTML="";
+    t.packages.forEach(p=>{
+        let li="";
+        p.features.forEach(fea=>{li+=`<li>${fea}</li>`});
+        packDiv.innerHTML+=`<div class="card"><h3>${p.title}</h3><ul>${li}</ul></div>`;
+    });
+
+    // المعرض
+    document.getElementById("galleryTitle").innerText=t.gallery_title;
+
+    // الحجز
+    document.getElementById("bookingTitle").innerText=t.booking_title;
+
+    // تواصل
+    document.getElementById("contactTitle").innerText=t.contact_title;
+    document.getElementById("contactInfo").innerHTML="";
+    t.contact_info.forEach(i=>{document.getElementById("contactInfo").innerHTML+=`<p>${i}</p>`;});
+}
+</script>
+</head>
+<body>
+<header>
+<h1 id="title">Homes Dogs Hotel</h1>
+<button onclick="darkMode()">🌙 Dark Mode</button>
+<button onclick="zoomIn()">🔎 Zoom In</button>
+<button onclick="zoomOut()">🔍 Zoom Out</button>
+<br>
+<button onclick="setLang('ar')">العربية</button>
+<button onclick="setLang('en')">English</button>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#facilities">Facilities</a>
+<a href="#packages">Packages</a>
+<a href="#gallery">Gallery</a>
+<a href="#booking">Booking</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="heroText">Homes Dogs Hotel</div>
+
+<section id="home" class="container">
+<h2 id="aboutTitle">About Our Hotel</h2>
+<p id="aboutText">Welcome to Homes Dogs Hotel where we provide the best care and comfort for your pets while you are away.</p>
+</section>
+
+<section id="facilities" class="container">
+<h2 id="facilitiesTitle">Facilities</h2>
+<div class="cards" id="facilitiesCards">
+<!-- سيتم إدراج البطاقات ديناميكيًا -->
+</div>
+</section>
+
+<section id="packages" class="container">
+<h2 id="packagesTitle">Packages</h2>
+<div class="cards" id="packagesCards">
+<!-- سيتم إدراج البطاقات ديناميكيًا -->
+</div>
+</section>
+
+<section id="gallery" class="container">
+<h2 id="galleryTitle">Gallery</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1517849845537-4d257902454a">
+<img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1">
+<img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb">
+<img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2">
+</div>
+</section>
+
+<section id="booking" class="container">
+<h2 id="bookingTitle">Booking Form</h2>
+<form>
+<input type="text" placeholder="Name">
+<input type="email" placeholder="Email">
+<input type="tel" placeholder="Phone">
+<input type="date">
+<textarea placeholder="Booking details"></textarea>
+<button type="submit">Send Booking</button>
+</form>
+</section>
+
+<section id="contact" class="container">
+<h2 id="contactTitle">Contact Us</h2>
+<div id="contactInfo">
+<p>Phone: +852 1234 5678</p>
+<p>Email: info@homesdogshotel.com</p>
+<p>Location: Hong Kong</p>
+</div>
+<iframe width="100%" height="300" src="https://maps.google.com/maps?q=hong%20kong&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+</section>
+
+<footer>
+<p>© 2026 Homes Dogs Hotel - Hong Kong</p>
+</footer>
+
+<script>
+window.addEventListener("load",()=>setLang('ar')); // التفعيل عند التحميل على العربية
+</script>
+</body>
+</html>
